@@ -81,7 +81,7 @@ st.dataframe(bookings)
 @st.cache_data(ttl=300)  # cache expires after 5 minutes
 def get_live_fx_rate(base="USD", target="INR"):
     import requests
-    resp = requests.get(f"https://api.exchangerate.host/latest?base={base}&symbols={target}")
+    resp = requests.get(f"https://allratestoday.com/api/compat/exchangerate-host/latest?base={base}&symbols={target}")
     return resp.json()["rates"][target]
 
 rate = get_live_fx_rate()
